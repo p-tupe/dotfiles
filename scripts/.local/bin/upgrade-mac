@@ -17,4 +17,8 @@ uv tool upgrade --all
 
 nvim --headless "+Lazy! sync" +MasonUpdate +TSUpdate +qa
 
+rustup update
+
+beet update
+
 cleanup-everything

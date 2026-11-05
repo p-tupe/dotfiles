@@ -18,6 +18,8 @@ local lsp_servers = {
   -- "gopls", -- using golangci_lint_ls
 }
 
+-- TODO: https://github.com/mason-org/mason.nvim/discussions/1241
+
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {

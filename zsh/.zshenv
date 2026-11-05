@@ -19,3 +19,4 @@ export DISABLE_TELEMETRY=1
 
 # Tell zsh where to look for our dotfiles.
 ZDOTDIR=~/.config/zsh
+. "$HOME/.cargo/env"

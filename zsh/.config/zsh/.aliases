@@ -17,11 +17,16 @@ alias encrypt="gpg -er Pritesh" # plain_file -> encrypted_file.gpg
 alias http_server="python3 -m http.server 8888"
 alias show_public_ip="curl ifconfig.co"
 alias emulator="/Users/pritesh/Library/Android/sdk/emulator/emulator"
-alias sebas='ssh -t toronto-server "cd ~/.hermes/workspace && /home/ubuntu/.local/bin/hermes --tui --resume main"'
+alias sebas='ssh -t toronto-server "/home/ubuntu/.local/bin/hermes --tui"'
 alias work="command ~/Work/work.sh"
 
 # MacOS only
 if [[ $(uname) == Darwin ]]; then alias uuidgen="uuidgen | tr A-F a-f"; fi
+
+allow() {
+  '/Applications/Cold Turkey Blocker.app/Contents/MacOS/Cold Turkey Blocker' \
+    -add 'Global block' -exception $1
+}
 
 # Usage: tts file.txt --> file.mp3
 # https://github.com/thewh1teagle/kokoro-onnx
