@@ -75,12 +75,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     fs::write("/tmp/chunks_list.txt", chunks_list)?;
 
     Command::new("ffmpeg")
-        .args(["-nostdin", "-hide_banner"])
+        .args(["-hide_banner"])
         .args(["-loglevel", "error"])
         .args(["-f", "concat", "-safe", "0", "-i", "/tmp/chunks_list.txt"])
         .args(["-b:a", "128k"])
         .arg(PathBuf::from(&input_path).with_extension("mp3"))
-        .output()?;
+        .status()?;
 
     Ok(())
 }
@@ -95,7 +95,7 @@ fn generate_silence(time: i32, file: &str) {
         .args(["-b:a", "128k", "-ar"])
         .args(["22050", "-ac", "1"])
         .arg(file)
-        .spawn()
+        .status()
         .expect("should generate silence");
 }
 

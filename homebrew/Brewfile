@@ -1,6 +1,7 @@
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "bjarneo/cliamp"
 tap "messense/macos-cross-toolchains"
+tap "omlahore/tap"
 # Command-line interface for SQLite
 brew "sqlite"
 # Official Amazon AWS command-line interface
@@ -31,6 +32,8 @@ brew "fd"
 brew "fzf"
 # Replace zsh completion selection menu with fzf
 brew "fzf-tab"
+# Implementation of the ANS Forth language
+brew "gforth"
 # Distributed revision control system
 brew "git"
 # Quickly rewrite git repository history
@@ -41,12 +44,8 @@ brew "gnupg"
 brew "go"
 # Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
-# Package compiler and linker metadata toolkit
-brew "pkgconf"
 # Improved top (interactive process viewer)
 brew "htop"
-# Lightweight and flexible command-line JSON processor
-brew "jq"
 # Postgres C API library
 brew "libpq"
 # Ambitious Vim-fork focused on extensibility and agility
@@ -55,14 +54,12 @@ brew "neovim"
 brew "node"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Utility that provides fast incremental file transfer
 brew "rsync"
-# Safe, concurrent, practical language
-brew "rust"
-# Rust toolchain installer
-brew "rustup"
 # Used as a compiler wrapper and avoids compilation when possible
 brew "sccache"
 # Editor of encrypted files
@@ -85,14 +82,12 @@ brew "z"
 brew "zsh-autosuggestions"
 # Fish shell like syntax highlighting for zsh
 brew "zsh-syntax-highlighting"
+# A tiling window manager for macOS based on binary space partitioning.
+brew "asmvik/formulae/yabai", trusted: true
 # A retro terminal music player inspired by Winamp 2.x
 brew "bjarneo/cliamp/cliamp", trusted: true
-# aarch64-unknown-linux-gnu Toolchain
-brew "messense/macos-cross-toolchains/aarch64-unknown-linux-gnu", trusted: true
-# x86_64-unknown-linux-gnu Toolchain
-brew "messense/macos-cross-toolchains/x86_64-unknown-linux-gnu", trusted: true
-# App for managing battery charging. (Also installs a CLI on first use.)
-cask "battery"
+# Debloat macOS: turn off Apple Intelligence, analytics, ads and pop-ups
+brew "omlahore/tap/removemacai", trusted: true
 # Desktop password and login vault
 cask "bitwarden"
 # E-books management software
@@ -137,16 +132,12 @@ cask "vlc"
 cask "zoom"
 go "reverse-proxy"
 go "github.com/p-tupe/code-examples/go/royal-road-scraper"
-cargo "bacon"
 cargo "create-tauri-app"
-cargo "cross", source: "https://github.com/cross-rs/cross"
-cargo "paul-graham-essay-scraper", source: "https://github.com/p-tupe/code-examples.git"
-cargo "simple-heart-counter"
-cargo "tauri-cli"
-cargo "watchexec-cli"
-cargo "zettel-merken"
+cargo "cross"
+cargo "xml_schema_generator"
 uv "beets[chroma]"
 uv "kokoro-tts"
+uv "piper-tts"
 uv "ruff"
 uv "yt-dlp"
 npm "@types/node"

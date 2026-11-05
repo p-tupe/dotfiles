@@ -37,7 +37,7 @@
   autoSetupRemote = true
   followTags = true
 [fetch]
-  prune = true
+	prune = true
   pruneTags = true
   all = true
 [rebase]

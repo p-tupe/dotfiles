@@ -1,16 +1,39 @@
 Blogs
 ----------
-http://feeds.feedburner.com/pragandy
-http://www.codesimplicity.com/feed/atom/
-https://davidwalsh.name/feed
-https://feeds.feedburner.com/BarbarianMeetsCoding
-https://freshman.tech/index.xml
-https://stackoverflow.blog/feed/
-https://www.jayconrod.com/feed
-https://www.rockyourcode.com/index.xml/
-https://www.semicolonandsons.com/feed
-https://joshspector.com/feed
-https://priteshtupe.com/rss.xml
+Andy Hunt               http://feeds.feedburner.com/pragandy
+Code Simplicity         http://www.codesimplicity.com/feed/atom/
+David Walsh             https://davidwalsh.name/feed
+Barbarian Meets Coding  https://feeds.feedburner.com/BarbarianMeetsCoding
+Musings of boz.         https://boz.com/rss.xml
+Scott Smitelli          https://www.scottsmitelli.com/index.xml
+Without Boats           https://without.boats/index.xml
+Tom Critchlow           https://tomcritchlow.com/feed.xml
+Chris Done              https://chrisdone.com/rss.xml
+Martin Fowler           https://martinfowler.com/feed.atom
+David Perell            https://perell.com/feed/
+Tania Rascia            https://www.taniarascia.com/rss.xml
+Wait But Why            https://waitbutwhy.com/feed
+Darius Foroux           https://dariusforoux.com/feed/
+Separate Concerns       https://blog.separateconcerns.com/feed.atom
+Barbarian Meets Coding  https://www.barbarianmeetscoding.com/atom.xml
+0pointer                https://0pointer.net/blog/index.atom
+Perforce                https://www.perforce.com/rss.xml
+Jay Conrod              https://jayconrod.com/feed
+Stack Overflow Blog     https://stackoverflow.blog/feed/
+Clean Coder             http://blog.cleancoder.com/atom.xml
+bitcrowd                https://bitcrowd.dev/rss.xml
+Freshman                https://freshman.tech/index.xml
+Marko Denic             https://markodenic.com/feed/
+Signal v. Noise         https://signalvnoise.com/posts.rss
+Semicolon & Sons        https://www.semicolonandsons.com/feed
+Rock Your Code          https://www.rockyourcode.com/index.xml
+Julian Shapiro          https://www.julian.com/blog/rss.xml
+Paul Graham             http://www.aaronsw.com/2002/feeds/pgessays.rss
+Jay Conrod              https://www.jayconrod.com/feed
+rockyourcode            https://www.rockyourcode.com/index.xml/
+Simicolon&Sons          https://www.semicolonandsons.com/feed
+Josh Spector            https://joshspector.com/feed
+Pritesh Tupe :p         https://priteshtupe.com/rss.xml
 
 News
 ----------
@@ -21,3 +44,12 @@ https://lobste.rs/rss
 Reddit
 ----------
 https://www.reddit.com/r/neovim/.rss?sort=new
+
+Publications
+----------
+Stack Overflow          https://stackoverflow.blog/feed/
+https://cacm.acm.org/feed/
+https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=toplas
+https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=jacm
+https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=tog
+https://dl.acm.org/action/showFeed?type=etoc&feed=rss&jc=csur
