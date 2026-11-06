@@ -1,0 +1,132 @@
+#!/usr/bin/env -S cargo +nightly -Zscript --quiet
+---cargo
+[package]
+edition = "2024"
+[dependencies]
+regex = "*"
+ureq = { version = "*", features = ["json"] }
+clap = { version = "*", features = ["derive"]}
+indicatif = "*"
+---
+#![feature(hash_map_macro)]
+use clap::Parser;
+use std::{env, fs, hash_map, io, path, process};
+
+#[derive(Parser)]
+/// Parse text with lang tags into audio
+///
+/// This program parses plain text with specific line tags like `fr:` and `en:`,
+/// which it uses to generate tts audio, each chunk by specific language.
+///
+/// Example:
+/// ```plain
+/// fr: Bonjour en: Good Day
+/// ```
+///
+/// Usage:
+/// ```bash
+/// lang-parser test_file.txt # outputs test_file.mp3
+/// lang-parser -s 1 -l 2 test_file.txt  # outputs test_file.mp3 with custom short/long silence
+/// echo "fr: Salut en: Hello" | lang-parser # outputs output.mp3
+/// ```
+///
+/// Note:
+/// Uses kokoro/piper tts engines on [talk-it-out](https://github.com/p-tupe/talk-it-out) to generate audio.
+struct Cli {
+    input_file: Option<String>,
+
+    #[arg(short)]
+    short_silence: Option<f32>,
+
+    #[arg(short)]
+    long_silence: Option<f32>,
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let cli = Cli::parse();
+
+    // TODO: Make const, or user configurable
+    let lang_tag = hash_map! {
+      "fr:" => "fr-fr",
+      "en:" => "en-us",
+    };
+
+    // TODO: Build up from lang_tag
+    let tags = regex::regex!("(?m)(fr:|en:)");
+
+    let input_text = cli
+        .input_file
+        .as_ref()
+        .map_or_else(|| io::read_to_string(io::stdin()), fs::read_to_string)?;
+
+    let short_silence = generate_silence(cli.short_silence.unwrap_or(2.0));
+    let long_silence = generate_silence(cli.long_silence.unwrap_or(3.0));
+
+    let mut indices = tags.find_iter(&input_text).peekable();
+    let mut flip = true; // for short/long silence
+    let mut count = 0; // for chunk idx
+    let mut chunks_list = format!("file {}\n", short_silence);
+
+    let bar = indicatif::ProgressBar::new(input_text.len() as u64);
+    while let Some(curr) = indices.next() {
+        let next = indices.peek().map_or(input_text.len(), |i| i.start());
+        bar.set_position(next as u64);
+
+        let mut resp = ureq::get("http://localhost:8001/tts")
+            .query_pairs([
+                ("lang", lang_tag.get(curr.as_str()).unwrap()),
+                ("text", &input_text[curr.end()..next].trim()),
+            ])
+            .call()?;
+
+        let chunk_path = format!("/tmp/chunk-{count}.mp3");
+        fs::write(&chunk_path, resp.body_mut().read_to_vec()?)?;
+
+        let silence = if flip { &short_silence } else { &long_silence };
+        chunks_list.push_str(&format!("file {}\nfile {}\n", chunk_path, silence));
+
+        flip = !flip;
+        count += 1;
+    }
+    bar.finish_and_clear();
+
+    fs::write("/tmp/chunks_list.txt", chunks_list)?;
+
+    process::Command::new("ffmpeg")
+        .args(["-hide_banner"])
+        .args(["-loglevel", "error"])
+        .args(["-f", "concat", "-safe", "0", "-i", "/tmp/chunks_list.txt"])
+        .args(["-b:a", "128k"])
+        .arg(
+            path::PathBuf::from(cli.input_file.unwrap_or("output".to_string()))
+                .with_extension("mp3"),
+        )
+        .status()?;
+
+    Ok(())
+}
+
+fn generate_silence(time: f32) -> String {
+    let time_str = &time.to_string();
+    let file_path = env::temp_dir().join("silence-".to_string() + time_str + ".mp3");
+
+    if file_path.exists() {
+        return file_path.display().to_string();
+    }
+
+    process::Command::new("ffmpeg")
+        .args(["-nostdin", "-hide_banner"])
+        .args(["-loglevel", "error", "-f", "lavfi"])
+        .args(["-i", "anullsrc=r=22050:cl=mono"])
+        .args(["-t", time_str])
+        .args(["-c:a", "libmp3lame"])
+        .args(["-b:a", "128k", "-ar"])
+        .args(["22050", "-ac", "1"])
+        .arg(&file_path)
+        .status()
+        .expect("should generate silence");
+
+    file_path.display().to_string()
+}
+
+// vi: ft=rust
