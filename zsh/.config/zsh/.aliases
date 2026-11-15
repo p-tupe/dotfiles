@@ -1,10 +1,9 @@
-# vi: ft=zsh
-
 alias ...='../..'
 alias l="eza --icons --long --header --all"
 alias v="nvim"
 alias w="wiki"
 alias m="music"
+
 alias fd="fd --ignore-case --follow"
 alias ls="eza --icons auto"
 alias vi="nvim"
@@ -12,39 +11,43 @@ alias du="dust"
 alias cat="bat"
 alias tree="eza --icons --tree"
 alias vim="nvim"
+
 alias decrypt="gpg -d"          # encrypted_file.gpg -> plain_file
 alias encrypt="gpg -er Pritesh" # plain_file -> encrypted_file.gpg
-alias http_server="python3 -m http.server 8888"
-alias show_public_ip="curl ifconfig.co"
+alias http-server="python3 -m http.server 8888"
+alias show-public-ip="curl ifconfig.co"
 alias emulator="/Users/pritesh/Library/Android/sdk/emulator/emulator"
-alias sebas='ssh -t toronto-server "/home/ubuntu/.local/bin/hermes --tui"'
 alias work="command ~/Work/work.sh"
 
 # MacOS only
 if [[ $(uname) == Darwin ]]; then alias uuidgen="uuidgen | tr A-F a-f"; fi
 
-allow() {
-  '/Applications/Cold Turkey Blocker.app/Contents/MacOS/Cold Turkey Blocker' \
-    -add 'Global block' -exception $1
+sebas() {
+  ssh -f -N -o ExitOnForwardFailure=yes -L 9120:127.0.0.1:9120 toronto-server 2>/dev/null
+
+  ssh -T toronto-server '/home/ubuntu/.local/bin/hermes webapp --no-open'\
+  | tr -d '\r' | grep http | xargs -n1 firefox
 }
 
-# Usage: tts file.txt --> file.mp3
+allow() {
+  '/Applications/Cold Turkey Blocker.app/Contents/MacOS/Cold Turkey Blocker' \
+  -add 'Global block' -exception $1
+}
+
+# Usage: speak file.txt or speak Some raw input
 # https://github.com/thewh1teagle/kokoro-onnx
-tts() {
-  if [ "$#" -lt 1 ]; then
-    echo "USAGE:\n\ttts <input.txt> [--chunks ./dir] [--stream]"
-    return
+speak() {
+  f=$1
+
+  if [[ ! -s $f ]]; then
+    f=/tmp/$(node -e "console.log(Date.now())").txt
+    echo "$*" >  $f
   fi
 
-  input=$1
-  output="$(basename "$1" .txt).mp3"
-  shift
-
-  kokoro-tts $input $output \
-    --model ~/.local/share/kokoro-tts/kokoro-v1.0.onnx \
-    --voices ~/.local/share/kokoro-tts/voices-v1.0.bin \
-    --format mp3 \
-    --voice "af_heart:20,af_bella:80" $*
+  kokoro-tts $f \
+  --model ~/.local/share/kokoro-tts/kokoro-v1.0.onnx \
+  --voices ~/.local/share/kokoro-tts/voices-v1.0.bin \
+  --format mp3 --stream --voice "af_heart:50,af_bella:50" >/dev/null
 }
 
 mov2mp4() { ffmpeg -i $1 video.mp4 }
@@ -52,25 +55,27 @@ mov2mp4() { ffmpeg -i $1 video.mp4 }
 # prefer jiosaavn over youtube
 download_audio() {
   yt-dlp --verbose --ignore-errors \
-    --format bestaudio --extract-audio --audio-format mp3 \
-    --output '%(title)s.%(ext)s' $1
+  --format bestaudio --extract-audio --audio-format mp3 \
+  --output '%(title)s.%(ext)s' $1
 }
 
 download_video() {
   yt-dlp --verbose --ignore-errors \
-    --format 'bestvideo+bestaudio' \
-    --merge-output-format mp4 \
-    --output '%(title)s.%(ext)s' $1
+  --format 'bestvideo+bestaudio' \
+  --merge-output-format mp4 \
+  --output '%(title)s.%(ext)s' $1
 }
 
 import_as_single() { beet -d $1 import -s $2 }
 
 import_as_album() { beet -d $1 import -g $2 }
 
-wiki() {
-  pushd ~/Notes >/dev/null
-  nvim index.md +Telescope\ find_files
-  popd >/dev/null
-}
+  wiki() {
+    pushd ~/Notes >/dev/null
+    nvim index.md +Telescope\ find_files
+    popd >/dev/null
+  }
 
-sqlite() { /opt/homebrew/opt/sqlite/bin/sqlite3 --header --column "$@" }
+  sqlite() { /opt/homebrew/opt/sqlite/bin/sqlite3 --header --column "$@" }
+
+    # vi: ft=bash
