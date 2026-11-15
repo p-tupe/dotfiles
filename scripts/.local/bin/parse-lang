@@ -14,32 +14,23 @@ use std::{env, fs, hash_map, io, path, process};
 
 #[derive(Parser)]
 /// Parse text with lang tags into audio
-///
-/// This program parses plain text with specific line tags like `fr:` and `en:`,
-/// which it uses to generate tts audio, each chunk by specific language.
-///
-/// Example:
-/// ```plain
-/// fr: Bonjour en: Good Day
-/// ```
-///
-/// Usage:
-/// ```bash
-/// lang-parser test_file.txt # outputs test_file.mp3
-/// lang-parser -s 1 -l 2 test_file.txt  # outputs test_file.mp3 with custom short/long silence
-/// echo "fr: Salut en: Hello" | lang-parser # outputs output.mp3
-/// ```
-///
-/// Note:
-/// Uses kokoro/piper tts engines on [talk-it-out](https://github.com/p-tupe/talk-it-out) to generate audio.
+//
+// Note: Uses kokoro/piper tts engines on [talk-it-out](https://github.com/p-tupe/talk-it-out) to generate audio
 struct Cli {
+    /// filename to parse text from eg: "lesson-1.md"
     input_file: Option<String>,
 
+    /// silence between two tags for same words (2.0)
     #[arg(short)]
-    short_silence: Option<f32>,
+    word_silence: Option<f32>,
 
+    /// silence between tag-pairs sentences (3.0)
     #[arg(short)]
-    long_silence: Option<f32>,
+    sentence_silence: Option<f32>,
+
+    /// silence between sections separated by ---, (5.0)
+    #[arg(short)]
+    paragraph_silence: Option<f32>,
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -52,15 +43,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     // TODO: Build up from lang_tag
-    let tags = regex::regex!("(?m)(fr:|en:)");
+    let tags = regex::regex!("(?m)(fr:|en:|---)");
 
     let input_text = cli
         .input_file
         .as_ref()
         .map_or_else(|| io::read_to_string(io::stdin()), fs::read_to_string)?;
 
-    let short_silence = generate_silence(cli.short_silence.unwrap_or(2.0));
-    let long_silence = generate_silence(cli.long_silence.unwrap_or(3.0));
+    let short_silence = generate_silence(cli.word_silence.unwrap_or(2.0));
+    let long_silence = generate_silence(cli.sentence_silence.unwrap_or(3.0));
+    let break_silence = generate_silence(cli.paragraph_silence.unwrap_or(5.0));
 
     let mut indices = tags.find_iter(&input_text).peekable();
     let mut flip = true; // for short/long silence
@@ -72,20 +64,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let next = indices.peek().map_or(input_text.len(), |i| i.start());
         bar.set_position(next as u64);
 
-        let mut resp = ureq::get("http://localhost:8001/tts")
-            .query_pairs([
-                ("lang", lang_tag.get(curr.as_str()).unwrap()),
-                ("text", &input_text[curr.end()..next].trim()),
-            ])
-            .call()?;
+        if curr.as_str() == "---" {
+            chunks_list.push_str(&format!("file {}\n", break_silence));
+        } else {
+            let mut resp = ureq::get("http://localhost:8001/tts")
+                .query_pairs([
+                    ("lang", lang_tag.get(curr.as_str()).unwrap()),
+                    ("text", &input_text[curr.end()..next].trim()),
+                ])
+                .call()?;
 
-        let chunk_path = format!("/tmp/chunk-{count}.mp3");
-        fs::write(&chunk_path, resp.body_mut().read_to_vec()?)?;
+            let chunk_path = format!("/tmp/chunk-{count}.mp3");
+            fs::write(&chunk_path, resp.body_mut().read_to_vec()?)?;
 
-        let silence = if flip { &short_silence } else { &long_silence };
-        chunks_list.push_str(&format!("file {}\nfile {}\n", chunk_path, silence));
+            let silence = if flip { &short_silence } else { &long_silence };
+            chunks_list.push_str(&format!("file {}\nfile {}\n", chunk_path, silence));
+            flip = !flip;
+        }
 
-        flip = !flip;
         count += 1;
     }
     bar.finish_and_clear();
@@ -127,6 +123,16 @@ fn generate_silence(time: f32) -> String {
         .expect("should generate silence");
 
     file_path.display().to_string()
+}
+
+// TODO
+#[cfg(test)]
+mod test {
+    #[test]
+    fn test_fs_input() {}
+
+    #[test]
+    fn test_stdin() {}
 }
 
 // vi: ft=rust

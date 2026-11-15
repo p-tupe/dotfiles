@@ -1,6 +1,5 @@
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "bjarneo/cliamp"
-tap "messense/macos-cross-toolchains"
 tap "omlahore/tap"
 # Command-line interface for SQLite
 brew "sqlite"
@@ -32,8 +31,6 @@ brew "fd"
 brew "fzf"
 # Replace zsh completion selection menu with fzf
 brew "fzf-tab"
-# Implementation of the ANS Forth language
-brew "gforth"
 # Distributed revision control system
 brew "git"
 # Quickly rewrite git repository history
@@ -90,8 +87,6 @@ brew "bjarneo/cliamp/cliamp", trusted: true
 brew "omlahore/tap/removemacai", trusted: true
 # Desktop password and login vault
 cask "bitwarden"
-# E-books management software
-cask "calibre"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"
 # Web browser
