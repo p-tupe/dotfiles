@@ -69,6 +69,8 @@ brew "supabase"
 brew "tree-sitter-cli"
 # Extremely fast Python package installer and resolver, written in Rust
 brew "uv"
+# Pager/text based browser
+brew "w3m"
 # Internet file retriever
 brew "wget"
 # Port of OpenAI's Whisper model in C/C++
@@ -85,7 +87,7 @@ brew "asmvik/formulae/yabai", trusted: true
 brew "bjarneo/cliamp/cliamp", trusted: true
 # Debloat macOS: turn off Apple Intelligence, analytics, ads and pop-ups
 brew "omlahore/tap/removemacai", trusted: true
-# Desktop password and login vault
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
 # App to build and share containerised applications and microservices
 cask "docker-desktop"

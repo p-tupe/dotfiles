@@ -9,6 +9,7 @@ f.mapKeys({
   { modifiers = { "cmd" },          key = "b",      fn = f.openFirefox },
   -- { modifiers = { "cmd", "shift" }, key = "p", fn = f.openFirefoxPrivate },
   { modifiers = { "cmd" },          key = "g",      fn = f.openChrome },
+  { modifiers = { "cmd" },          key = "e",      fn = f.openSebas },
   { modifiers = { "cmd" },          key = "return", fn = f.openKitty },
 
   { modifiers = { "alt" },          key = "m",      fn = f.zoom },

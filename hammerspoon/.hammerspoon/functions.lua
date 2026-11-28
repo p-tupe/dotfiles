@@ -48,6 +48,10 @@ function M.openFirefox()
   _openApp("firefox")
 end
 
+function M.openSebas()
+  hs.execute("~/.local/bin/sebas")
+end
+
 -- function M.openFirefoxPrivate() _openApp("/Applications/Firefox.app/Contents/MacOS/firefox --profile $(mktemp -d) --private-window") end
 function M.openChrome()
   _openApp("/Applications/Google Chrome.app/contents/MacOS/Google Chrome")
