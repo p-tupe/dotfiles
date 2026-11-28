@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+if [[ -z $(ps aux | rg '9120 toronto-server' | rg -v rg) ]]; then
+  ssh -f -N -o ExitOnForwardFailure=yes -L 9120:127.0.0.1:9120 toronto-server 2>/dev/null
+fi
+
+ssh -T toronto-server '/home/ubuntu/.local/bin/hermes webapp --no-open' | tr -d '\r' | grep http | xargs -n1 open >/dev/null 2>&1

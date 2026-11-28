@@ -1,19 +1,19 @@
 local lsp_servers = {
   "astro",
-  "lua_ls",
+  -- "lua_ls",
   "pyright",
-  "golangci_lint_ls",
+  -- "golangci_lint_ls",
   "ts_ls",
   "eslint",
-  "tailwindcss",
+  -- "tailwindcss",
   "cssls",
   "html",
   "jsonls",
-  "svelte",
+  -- "svelte",
   "ruff",
-  "zls",
-  "ocamllsp",
-  "nim_langserver"
+  -- "zls",
+  -- "ocamllsp",
+  -- "nim_langserver"
   -- "rust_analyzer", -- using rustaceanim
   -- "gopls", -- using golangci_lint_ls
 }

@@ -1,0 +1,3 @@
+keymap  gg   BEGIN
+keymap  C-d  NEXT_PAGE
+keymap  C-u  PREV_PAGE

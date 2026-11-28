@@ -6,10 +6,11 @@ alias m="music"
 
 alias fd="fd --ignore-case --follow"
 alias ls="eza --icons auto"
-alias vi="nvim"
 alias du="dust"
+alias fr="kitty --session ~/Projects/local/french.kitty-session & disown"
 alias cat="bat"
 alias tree="eza --icons --tree"
+alias vi="nvim"
 alias vim="nvim"
 
 alias decrypt="gpg -d"          # encrypted_file.gpg -> plain_file
@@ -18,15 +19,24 @@ alias http-server="python3 -m http.server 8888"
 alias show-public-ip="curl ifconfig.co"
 alias emulator="/Users/pritesh/Library/Android/sdk/emulator/emulator"
 alias work="command ~/Work/work.sh"
+alias sqlite="/opt/homebrew/opt/sqlite/bin/sqlite3"
+alias sqlite3=sqlite
 
 # MacOS only
 if [[ $(uname) == Darwin ]]; then alias uuidgen="uuidgen | tr A-F a-f"; fi
 
-sebas() {
-  ssh -f -N -o ExitOnForwardFailure=yes -L 9120:127.0.0.1:9120 toronto-server 2>/dev/null
+w3()  {
+  if [[ -z $1 ]] then  nvim -c "terminal w3m https://lite.duckduckgo.com/lite/"
+  else  nvim -c "terminal w3m $1"; fi
+}
 
-  ssh -T toronto-server '/home/ubuntu/.local/bin/hermes webapp --no-open'\
-  | tr -d '\r' | grep http | xargs -n1 firefox
+whisper-server() {
+  ps aux | grep "whisper-server" | grep -v "grep" | awk '{print $2}' | xargs kill
+
+    /opt/homebrew/bin/whisper-server \
+    --model "$HOME/Projects/local/whisper-models/ggml-large-v3-turbo.bin" \
+    --port 8002 \
+    --convert --tmp-dir /tmp
 }
 
 allow() {
@@ -70,12 +80,10 @@ import_as_single() { beet -d $1 import -s $2 }
 
 import_as_album() { beet -d $1 import -g $2 }
 
-  wiki() {
-    pushd ~/Notes >/dev/null
-    nvim index.md +Telescope\ find_files
-    popd >/dev/null
-  }
+wiki() {
+  pushd ~/Notes >/dev/null
+  nvim index.md +Telescope\ find_files
+  popd >/dev/null
+}
 
-  sqlite() { /opt/homebrew/opt/sqlite/bin/sqlite3 --header --column "$@" }
-
-    # vi: ft=bash
+# vi: ft=zsh
