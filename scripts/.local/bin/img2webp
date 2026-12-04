@@ -1,0 +1,69 @@
+#!/usr/bin/env -S cargo +nightly -Zscript --quiet
+---
+[package]
+edition = "2024"
+[dependencies]
+image = "*"
+webp = "*"
+---
+
+//! Convert a bunch of jpgs to webps
+//! Usage: jpg2webp *.jpg
+
+use std::{
+    env,
+    path::Path,
+    sync::atomic,
+    thread::{available_parallelism, scope},
+};
+
+use image::{DynamicImage, GenericImageView, imageops};
+use webp::Encoder;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let args = env::args().collect::<Vec<_>>();
+    let idx = atomic::AtomicUsize::new(1);
+
+    scope(|s| {
+        use atomic::Ordering::Relaxed as R;
+        for _ in 0..available_parallelism().unwrap().get() {
+            s.spawn(|| {
+                while let Some(img) = args.get(idx.update(R, R, |x| x + 1)) {
+                    convert(img);
+                }
+            });
+        }
+    });
+
+    Ok(())
+}
+
+fn convert(path: &str) {
+    image::open(path).map_or_else(
+        |e| eprintln!("unable to open {path}: {e}",),
+        |img| {
+            println!("converting {path}");
+            let path = Path::new(&path);
+            let (w, h) = img.dimensions();
+            let size_factor = 0.8;
+            let img: DynamicImage = image::DynamicImage::ImageRgba8(imageops::resize(
+                &img,
+                (w as f64 * size_factor) as u32,
+                (h as f64 * size_factor) as u32,
+                imageops::FilterType::Triangle,
+            ));
+
+            std::fs::write(
+                path.parent()
+                    .expect("path should have a parent")
+                    .join(path.file_stem().expect("file should have a stem"))
+                    .with_extension("webp"),
+                Encoder::from_image(&img)
+                    .expect("image should be encoded")
+                    .encode(85f32)
+                    .as_ref(),
+            )
+            .unwrap();
+        },
+    );
+}

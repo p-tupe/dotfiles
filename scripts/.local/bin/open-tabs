@@ -10,7 +10,7 @@ serde_json = "*"
 //!
 //! Example Config:
 //! ```json
-//! work: ["https://work-site.com", "https://mail.work.com"]
+//! { work: ["https://work-site.com", "https://mail.work.com"] }
 //! ```
 //!
 //! Usage:
@@ -31,13 +31,18 @@ fn main() -> Result<(), Box<dyn Error>> {
         .ok_or("no home dir found")?
         .join(".local/bin/open-tabs-config.json");
     let cfg: HashMap<String, Vec<String>> = serde_json::from_slice(&fs::read(config_file)?)?;
-    let key = env::args().nth(1).ok_or("no option")?;
+    let key = env::args().nth(1).ok_or_else(|| {
+        format!(
+            "no option; usage: open-tabs [{}]",
+            cfg.keys().cloned().collect::<Vec<_>>().join(" | ")
+        )
+    })?;
 
     let mut sites = cfg
         .get(&key)
         .ok_or_else(|| {
             format!(
-                "expected one of [{}]",
+                "invalid option; usage: open-tabs [{}]",
                 cfg.keys().cloned().collect::<Vec<_>>().join(" | ")
             )
         })?
