@@ -93,7 +93,9 @@ cask "bitwarden"
 cask "docker-desktop"
 # Web browser
 cask "firefox"
+# Monospaced coding font with programming ligatures
 cask "font-maple-mono"
+# Icon-only font providing Nerd Fonts symbols for terminal fallback
 cask "font-symbols-only-nerd-font"
 # Free and open-source image editor
 cask "gimp"
@@ -129,6 +131,7 @@ cask "vlc"
 cask "zoom"
 go "reverse-proxy"
 go "github.com/p-tupe/code-examples/go/royal-road-scraper"
+cargo "bacon"
 cargo "create-tauri-app"
 cargo "cross"
 cargo "xml_schema_generator"
