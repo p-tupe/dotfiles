@@ -5,35 +5,24 @@ edition = "2024"
 [dependencies]
 image = "*"
 webp = "*"
+rayon = "*"
 ---
 
-//! Convert a bunch of jpgs to webps
-//! Usage: jpg2webp *.jpg
+//! Convert a bunch of imgs to webps
+//! Usage: img2webp *.jpg
 
-use std::{
-    env,
-    path::Path,
-    sync::atomic,
-    thread::{available_parallelism, scope},
-};
+use std::{env, path::Path};
 
 use image::{DynamicImage, GenericImageView, imageops};
+use rayon::prelude::*;
 use webp::Encoder;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args = env::args().collect::<Vec<_>>();
-    let idx = atomic::AtomicUsize::new(1);
-
-    scope(|s| {
-        use atomic::Ordering::Relaxed as R;
-        for _ in 0..available_parallelism().unwrap().get() {
-            s.spawn(|| {
-                while let Some(img) = args.get(idx.update(R, R, |x| x + 1)) {
-                    convert(img);
-                }
-            });
-        }
-    });
+    env::args()
+        .skip(1)
+        .collect::<Vec<_>>()
+        .into_par_iter()
+        .for_each(|p| convert(&p));
 
     Ok(())
 }
@@ -67,3 +56,5 @@ fn convert(path: &str) {
         },
     );
 }
+
+// vi: ft=rust
