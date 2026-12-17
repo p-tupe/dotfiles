@@ -13,14 +13,13 @@ alias tree="eza --icons --tree"
 alias vi="nvim"
 alias vim="nvim"
 
-alias decrypt="gpg -d"          # encrypted_file.gpg -> plain_file
-alias encrypt="gpg -er Pritesh" # plain_file -> encrypted_file.gpg
 alias http-server="python3 -m http.server 8888"
 alias show-public-ip="curl ifconfig.co"
 alias emulator="/Users/pritesh/Library/Android/sdk/emulator/emulator"
 alias work="command ~/Work/work.sh"
 alias sqlite="/opt/homebrew/opt/sqlite/bin/sqlite3"
 alias sqlite3=sqlite
+alias -g rg="rg --invert-match rg | rg"
 
 # MacOS only
 if [[ $(uname) == Darwin ]]; then alias uuidgen="uuidgen | tr A-F a-f"; fi
@@ -41,7 +40,7 @@ whisper-server() {
 
 allow() {
   '/Applications/Cold Turkey Blocker.app/Contents/MacOS/Cold Turkey Blocker' \
-  -add 'Global block' -exception $1
+  -add 'Global Block' -exception $1
 }
 
 # Usage: speak file.txt or speak Some raw input
@@ -84,6 +83,17 @@ wiki() {
   pushd ~/Notes >/dev/null
   nvim index.md +Telescope\ find_files
   popd >/dev/null
+}
+
+# For keychain:
+#   security add-generic-password -a "$USER" -s age-key -w 'AGE-SECRET-KEY-1...'
+encrypt() {
+  age -r "$(security find-generic-password -s age-key -w | age-keygen -y)" -o "$1.age" "$1"
+}
+
+decrypt() {
+  [[ "$1" == *.age ]] || { echo "decrypt: expected a .age file" >&2; return 1; }
+  age -d -i <(security find-generic-password -s age-key -w) -o "${1%.age}" "$1"
 }
 
 # vi: ft=zsh

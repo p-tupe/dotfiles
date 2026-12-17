@@ -13,14 +13,9 @@ fi
 
 # Ollama (embeddings, backup)
 if ! curl -s --max-time 2 http://127.0.0.1:11434/api/version; then
-    OLLAMA_FLASH_ATTENTION="1" \
+  OLLAMA_FLASH_ATTENTION="1" \
     OLLAMA_KV_CACHE_TYPE="q8_0" \
     /opt/homebrew/bin/ollama serve &
-fi
-
-# SHC
-if ! curl -s --max-time 2 http://127.0.0.1:8004/health; then
-  PORT=8004 /Users/pritesh/.cargo/bin/simple-heart-counter &
 fi
 
 # Talk-it-out (TTS)
@@ -29,14 +24,6 @@ if ! curl -s --max-time 2 http://127.0.0.1:8001/; then
   nohup .venv/bin/uvicorn main:app --host 127.0.0.1 --port 8001 &
   popd
 fi
-
-# Whisper (STT)
-# if ! curl -s -o /dev/null --max-time 2 http://127.0.0.1:8002/; then 
-#   /opt/homebrew/bin/whisper-server \
-#     --model "$HOME/Projects/local/whisper-models/ggml-large-v3-turbo.bin" \
-#     --port 8002 \
-#     --convert --tmp-dir /tmp &
-# fi
 
 # Reverse SSH
 exec /usr/bin/ssh -N -R 8900:localhost:8000 \

@@ -10,10 +10,10 @@
     <string>/Users/pritesh/.local/bin/reverse-tunnel</string>
     <key>RunAtLoad</key>
     <true/>
-    <key>KeepAlive</key>
-    <true/>
-    <key>ThrottleInterval</key>
-    <integer>30</integer>
+    <key>StandardOutPath</key>
+    <string>/dev/null</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/com.pritesh.reverse-tunnel.err</string>
     <key>EnvironmentVariables</key>
     <dict>
       <key>NOTIFY</key>
