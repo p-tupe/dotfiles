@@ -3,6 +3,7 @@ alias l="eza --icons --long --header --all"
 alias v="nvim"
 alias w="wiki"
 alias m="music"
+alias b="browse"
 
 alias fd="fd --ignore-case --follow"
 alias ls="eza --icons auto"
@@ -24,9 +25,10 @@ alias -g rg="rg --invert-match rg | rg"
 # MacOS only
 if [[ $(uname) == Darwin ]]; then alias uuidgen="uuidgen | tr A-F a-f"; fi
 
-w3()  {
-  if [[ -z $1 ]] then  nvim -c "terminal w3m https://lite.duckduckgo.com/lite/"
-  else  nvim -c "terminal w3m $1"; fi
+browse()  {
+  v=/opt/homebrew/bin/cha
+  if [[ -z $1 ]] then $v https://lite.duckduckgo.com/lite/
+  else $v $1; fi
 }
 
 whisper-server() {

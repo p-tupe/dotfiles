@@ -1,6 +1,8 @@
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "bjarneo/cliamp"
 tap "omlahore/tap"
+# Simple, modern, secure file encryption
+brew "age"
 # Command-line interface for SQLite
 brew "sqlite"
 # Official Amazon AWS command-line interface
