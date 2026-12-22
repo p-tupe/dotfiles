@@ -1,0 +1,71 @@
+#!/usr/bin/env -S cargo +nightly -Zscript --quiet
+---
+[package]
+edition = "2024"
+[dependencies]
+clap = { version = "*", features = ["derive"]}
+anyhow = "*"
+jiff = "*"
+---
+use std::{fs, path::PathBuf, time::UNIX_EPOCH};
+
+use clap::Parser;
+
+/// add/update the "modified: <timestamp>" to the front-matter of md{x} files.
+#[derive(clap::Parser)]
+struct Cli {
+    /// list of markdown files (md or mdx)
+    #[arg(required = true)]
+    paths: Vec<PathBuf>,
+}
+
+fn main() -> anyhow::Result<()> {
+    for p in Cli::parse().paths {
+        let Some(ext) = p.extension() else {
+            eprintln!("not a markdown file {}", p.display());
+            continue;
+        };
+
+        if ext != "md" && ext != "mdx" {
+            eprintln!("not a markdown file {}", p.display());
+            continue;
+        }
+
+        if !fs::exists(&p)? {
+            eprintln!("could not access file {}", p.display());
+            continue;
+        }
+
+        let last_modified = jiff::Timestamp::from_second(
+            fs::metadata(&p)?
+                .modified()?
+                .duration_since(UNIX_EPOCH)?
+                .as_secs() as i64,
+        )?;
+
+        let content = fs::read_to_string(&p)?;
+        let mut new_content = String::new();
+        if content.starts_with("---") {
+            let Some(x) = content
+                .strip_prefix("---\n")
+                .and_then(|rest| rest.find("\n---\n").map(|idx| &rest[idx + 5..]))
+            else {
+                eprintln!("could not strip prefix for {}", p.display());
+                continue;
+            };
+            new_content = String::from(x);
+        }
+
+        if new_content.is_empty() {
+            new_content = content;
+        }
+
+        let content = format!("---\nmodified: '{last_modified}'\n---\n{}", new_content);
+        fs::write(&p, content)?;
+        println!("{} {}", p.display(), last_modified);
+    }
+
+    Ok(())
+}
+
+// vi: ft=rust

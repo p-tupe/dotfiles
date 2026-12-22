@@ -5,13 +5,13 @@ images = true
 cookie = "save"
 scripting = false
 autofocus = true
-user-style = 'body { max-width: 120ch !important; margin: 0 auto !important; }'
+# user-style = 'body { max-width: 120ch !important; margin: 0 auto !important; }'
 
 
 [display]
 image-mode = "kitty"
 set-title = false
-color-mode = "monochrome"
+# color-mode = "monochrome"
 
 [status]
 show-cursor-position = false

@@ -124,7 +124,7 @@ source /opt/homebrew/etc/profile.d/z.sh
 if [ ! -e "/tmp/run_once" ]; then
   (
     # Inject Window Manager
-    cat /Users/pritesh/.local/share/xyz | sudo -S yabai --load-sa &
+    # cat /Users/pritesh/.local/share/xyz | sudo -S yabai --load-sa &
 
     # Load SSH Keys
     # Add them to keychain using following command: ssh-add --apple-use-keychain ~/.ssh/<key>
