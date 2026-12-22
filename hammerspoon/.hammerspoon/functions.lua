@@ -64,8 +64,33 @@ end
 -- function M.openMusic() _openApp("kitty music") end
 -- function M.openEditor() _openApp("kitty nvim") end
 
+local function _moveToSpace(sp)
+  -- This is custom swift code from my local machine
+  hs.execute("~/Applications/space.app/Contents/MacOS/space "..sp)
+end
+
+function M.moveToSpace1()
+  _moveToSpace(1)
+end
+
+function M.moveToSpace2()
+  _moveToSpace(2)
+end
+
+function M.moveToSpace3()
+  _moveToSpace(3)
+end
+
+function M.moveToSpace4()
+  _moveToSpace(4)
+end
+
+function M.moveToSpace5()
+  _moveToSpace(5)
+end
+
 local function _moveWinToSpace(sp)
-  hs.execute("/opt/homebrew/bin/yabai -m window --space " .. sp)
+  hs.execute("~/Applications/space.app/Contents/MacOS/space move "..sp)
 end
 
 function M.moveWinToSpace1()

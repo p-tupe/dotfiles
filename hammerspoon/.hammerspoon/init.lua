@@ -18,6 +18,12 @@ f.mapKeys({
   { modifiers = { "alt" },          key = "k",      fn = f.slideTop },
   { modifiers = { "alt" },          key = "l",      fn = f.slideRight },
 
+  { modifiers = { "alt" }, key = "1",      fn = f.moveToSpace1 },
+  { modifiers = { "alt" }, key = "2",      fn = f.moveToSpace2 },
+  { modifiers = { "alt" }, key = "3",      fn = f.moveToSpace3 },
+  { modifiers = { "alt" }, key = "4",      fn = f.moveToSpace4 },
+  { modifiers = { "alt" }, key = "5",      fn = f.moveToSpace5 },
+
   { modifiers = { "alt", "shift" }, key = "1",      fn = f.moveWinToSpace1 },
   { modifiers = { "alt", "shift" }, key = "2",      fn = f.moveWinToSpace2 },
   { modifiers = { "alt", "shift" }, key = "3",      fn = f.moveWinToSpace3 },
